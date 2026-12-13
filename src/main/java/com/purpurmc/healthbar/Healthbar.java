@@ -4,6 +4,8 @@ import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Player;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 import space.arim.morepaperlib.MorePaperLib;
 import space.arim.morepaperlib.scheduling.GracefulScheduling;
@@ -60,6 +62,26 @@ public final class Healthbar extends JavaPlugin {
 
     public static Healthbar getInstance() {
         return instance;
+    }
+
+    /**
+     * API: whether the given player currently sees mob health bars.
+     * Enabled by default; players turn it off with /healthbar toggle.
+     */
+    public boolean isHealthBarEnabled(Player player) {
+        return !player.getPersistentDataContainer().has(visible, PersistentDataType.LONG);
+    }
+
+    /**
+     * API: enable or disable mob health bars for the given player.
+     * Persisted on the player, same as /healthbar toggle.
+     */
+    public void setHealthBarEnabled(Player player, boolean enabled) {
+        if (enabled) {
+            player.getPersistentDataContainer().remove(visible);
+        } else {
+            player.getPersistentDataContainer().set(visible, PersistentDataType.LONG, 1L);
+        }
     }
 
     public GracefulScheduling getScheduling() {

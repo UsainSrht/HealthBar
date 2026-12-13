@@ -13,7 +13,6 @@ import org.bukkit.entity.Damageable;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.FixedMetadataValue;
-import org.bukkit.persistence.PersistentDataType;
 import space.arim.morepaperlib.scheduling.ScheduledTask;
 
 import java.text.DecimalFormat;
@@ -32,7 +31,7 @@ public class BossBarUtils {
         }
 
         Attributable attributable = (Attributable) entity;
-        AttributeInstance maxHealthAttribute = attributable.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance maxHealthAttribute = attributable.getAttribute(Attribute.MAX_HEALTH);
         if (maxHealthAttribute == null) {
             return;
         }
@@ -43,7 +42,7 @@ public class BossBarUtils {
         UUID entityId = entity.getUniqueId();
 
         Healthbar.getInstance().getScheduling().entitySpecificScheduler(p).run(() -> {
-            if (p.getPersistentDataContainer().has(Healthbar.visible, PersistentDataType.LONG)) {
+            if (!Healthbar.getInstance().isHealthBarEnabled(p)) {
                 return;
             }
             showAndScheduleHide(p, bar, entityId);
@@ -118,7 +117,7 @@ public class BossBarUtils {
         Component translate = Component.translatable(entity.getType().translationKey());
         Damageable damageable = (Damageable) entity;
         Attributable attributable = (Attributable) entity;
-        AttributeInstance maxHealthAttribute = attributable.getAttribute(Attribute.GENERIC_MAX_HEALTH);
+        AttributeInstance maxHealthAttribute = attributable.getAttribute(Attribute.MAX_HEALTH);
         if (maxHealthAttribute == null) {
             return;
         }
